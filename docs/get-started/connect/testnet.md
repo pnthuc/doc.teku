@@ -52,6 +52,7 @@ See the faucets for the relevant testnet:
 - [Hoodi](https://github.com/eth-clients/hoodi)
 - [Sepolia](https://github.com/eth-clients/sepolia)
 - [Ephemery](https://ephemery-faucet.pk910.de/)
+- Additional testnet faucets: consult the [Chain.Love Ethereum faucets directory](https://eth.chain.love/toolbox/faucets) and filter for **Hoodi** (`chainId 560048`) or **Sepolia** (`chainId 11155111`). Listings do not guarantee availability; check each faucet's eligibility requirements before use.
 
 :::note
 
@@ -228,8 +229,9 @@ On a separate machine, run Teku using the [`validator-client`](../../reference/c
 
 ```bash
 teku validator-client \
-  --network=hoodi                       \
-  --beacon-node-api-endpoint=<endpoint> \
+  --network=hoodi                                           \
+  --beacon-node-api-endpoint=<endpoint>                     \
+  --validators-proposer-default-fee-recipient=<ETH address> \
   --validator-keys=<path to key file>:<path to password file>[,<path to key file>:<path to password file>,...]
 ```
 
@@ -255,6 +257,8 @@ Specify:
 
 - The location of one or more beacon node API endpoints using the
   [`--beacon-node-api-endpoint`](../../reference/cli/subcommands/validator-client.md#beacon-node-api-endpoint-beacon-node-api-endpoints) option.
+- An Ethereum address you own as the default fee recipient using the
+  [`--validators-proposer-default-fee-recipient`](../../reference/cli/index.md#validators-proposer-default-fee-recipient) option (required when `--validator-keys` is set).
 - The paths to the keystore `.json` file and password `.txt` file created in [step 2](#create-a-password-file-for-each-validator-key)
   for each validator using the [`--validator-keys`](../../reference/cli/index.md#validator-keys) option.
   Separate the `.json` and `.txt` files with a colon, and separate entries for multiple validators with commas
